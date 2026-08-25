@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tienda — Silros Multimarca</title>
+<meta name="description" content="Catálogo completo de Silros Multimarca: camperas, buzos, jeans, remeras, calzado y accesorios. Envíos a todo Uruguay.">
+<meta name="theme-color" content="#610212">
+<meta property="og:title" content="Silros Multimarca — Ropa y calzado">
+<meta property="og:description" content="Tienda multimarca de ropa y calzado en Montevideo.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;450;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=15">
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<div class="topbar">Envío bonificado en compras desde <strong>$2.500</strong> · Retiro sin costo en el local</div>
+
+<header class="header">
+  <div class="header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/logo-mark.svg" alt="">
+      <span>
+        <span class="brand__name">SILROS</span>
+        <span class="brand__tag">Multimarca</span>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="tienda.html" aria-current="page">Tienda</a>
+      <a href="index.html#local">El local</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+    <div class="header__actions">
+      <button class="icon-btn burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <button class="icon-btn cart-btn" aria-label="Abrir carrito">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2l1.5 4h9L18 2M3 6h18l-1.7 11.2a2 2 0 01-2 1.8H6.7a2 2 0 01-2-1.8L3 6z"/><circle cx="9" cy="21" r="1"/><circle cx="16" cy="21" r="1"/></svg>
+        <span class="cart-btn__count" hidden>0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="section" style="padding-top:var(--sp-6)">
+    <div class="wrap">
+      <div class="section__head">
+        <div>
+          <p class="section__eyebrow">Catálogo</p>
+          <h2>La tienda</h2>
+          <p class="section__sub">Todo lo que tenemos disponible. Elegí el talle y agregalo al carrito; si dudás del calce, escribinos y te decimos.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div>
+        <label class="sr-only" for="orden">Ordenar por</label>
+        <select class="select" id="orden">
+          <option value="destacados">Destacados</option>
+          <option value="precio-asc">Precio: menor a mayor</option>
+          <option value="precio-desc">Precio: mayor a menor</option>
+          <option value="nombre">Nombre A-Z</option>
+        </select>
+        <span class="result-count" id="count" aria-live="polite"></span>
+      </div>
+
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="vacio" hidden>
+        <h3>No hay productos en esa categoría</h3>
+        <p>Probá con otro filtro o escribinos y lo buscamos para vos.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer" id="contacto">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <span class="brand__name">SILROS</span>
+        <p>Tienda multimarca de ropa y calzado en Montevideo. Atendemos de lunes a sábado.</p>
+      </div>
+      <div>
+        <h4>Tienda</h4>
+        <ul>
+          <li><a href="tienda.html">Todo el catálogo</a></li>
+          <li><a href="tienda.html#camperas">Camperas</a></li>
+          <li><a href="tienda.html#calzado">Calzado</a></li>
+          <li><a href="tienda.html#accesorios">Accesorios</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ayuda</h4>
+        <ul>
+          <li><a data-wa="Hola! Quería consultar por un talle." target="_blank" rel="noopener" href="#">Consultar un talle</a></li>
+          <li><a data-wa="Hola! Quería consultar por envíos." target="_blank" rel="noopener" href="#">Envíos</a></li>
+          <li><a data-wa="Hola! Quería hacer un cambio." target="_blank" rel="noopener" href="#">Cambios</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul id="footContacto"></ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span data-year></span> Silros Multimarca. Todos los derechos reservados.</span>
+      <span>Cno. Ariel 4811 · Montevideo, Uruguay</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa="¡Hola Silros! Quería hacer una consulta." target="_blank" rel="noopener" href="#" aria-label="Escribinos por WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.42 1.31-1.96 1.36-.5.05-.98.24-3.3-.69-2.79-1.1-4.55-3.95-4.69-4.13-.14-.18-1.13-1.5-1.13-2.86 0-1.36.71-2.03.96-2.31.25-.27.55-.34.73-.34l.52.01c.17.01.4-.06.62.48.24.57.8 1.97.87 2.11.07.14.12.31.02.5-.09.18-.14.29-.28.45l-.42.48c-.14.14-.28.29-.12.57.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.27.14.43.12.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.22.61-.13.25.09 1.6.75 1.87.89.27.14.46.2.53.32.07.11.07.66-.17 1.34z"/></svg>
+</a>
+
+<script src="js/data.js?v=2"></script>
+<script src="js/store.js?v=3"></script>
+<script src="js/tienda.js?v=2"></script>
+</body>
+</html>

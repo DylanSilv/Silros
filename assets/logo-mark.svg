@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Silros">
+  <circle cx="100" cy="100" r="100" fill="#610212"/>
+  <text x="100" y="128" text-anchor="middle" fill="#F0F0E0"
+        font-family="Georgia, 'Times New Roman', serif" font-size="92" letter-spacing="1">S</text>
+</svg>
