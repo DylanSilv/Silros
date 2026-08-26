@@ -56,10 +56,10 @@ Silros/
 │   └── gracias.js      Confirmación
 ├── api/
 │   ├── _core.mjs           Lógica de Mercado Pago
-│   ├── _precios.json       Precios del servidor (generado)
-│   └── create-preference.js  Endpoint para Vercel
+│   ├── _precios.mjs        Precios del servidor (generado)
+│   └── create-preference.mjs Endpoint para Vercel
 ├── netlify/functions/create-preference.mjs   Endpoint para Netlify
-├── tools/sync-precios.mjs  Regenera _precios.json
+├── tools/sync-precios.mjs  Regenera _precios.mjs
 └── assets/             Logo e imágenes
 ```
 
@@ -88,7 +88,7 @@ Editá `js/data.js`. Cada producto se ve así:
 node tools/sync-precios.mjs
 ```
 
-Eso regenera `api/_precios.json`, que es lo que el servidor usa para cobrar.
+Eso regenera `api/_precios.mjs`, que es lo que el servidor usa para cobrar.
 Si no lo corrés, el sitio muestra el precio nuevo pero cobra el viejo.
 
 ### Las fotos
@@ -128,7 +128,7 @@ detalle armado. No hace falta configurar nada.
 El token de Mercado Pago **no puede ir en el JavaScript del navegador**:
 cualquiera lo lee con F12 y opera contra tu cuenta. Por eso la preferencia de
 pago la crea una función del lado del servidor, que además **revalida los
-precios** contra `api/_precios.json` — si alguien edita el precio en el
+precios** contra `api/_precios.mjs` — si alguien edita el precio en el
 navegador, el servidor cobra igual el correcto.
 
 1. Sacá tus credenciales en <https://www.mercadopago.com.uy/developers/panel>.
@@ -146,7 +146,12 @@ navegador, el servidor cobra igual el correcto.
    ```
 
 4. Desplegá. Netlify toma `netlify.toml` y la función de `netlify/functions/`.
-   Vercel toma `api/create-preference.js` automáticamente.
+   Vercel toma `api/create-preference.mjs` automáticamente.
+
+> Los archivos de `api/` usan extensión **`.mjs`** a propósito. El proyecto no
+> tiene `package.json`, así que Node interpretaría un `.js` como CommonJS y
+> `export default` rompería la función al cargarla. Si renombrás alguno a `.js`,
+> el endpoint devuelve `FUNCTION_INVOCATION_FAILED`.
 
 Probá primero con credenciales de prueba y las
 [tarjetas de test](https://www.mercadopago.com.uy/developers/es/docs/checkout-pro/additional-content/test-cards).

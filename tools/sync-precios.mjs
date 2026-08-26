@@ -28,6 +28,10 @@ const salida = {
   )
 };
 
-writeFileSync(join(raiz, "api/_precios.json"), JSON.stringify(salida, null, 2) + "\n");
-console.log(`✓ api/_precios.json actualizado — ${SILROS_PRODUCTS.length} productos, ` +
+// Se emite como módulo ESM (no JSON) para que cualquier empaquetador lo
+// incluya sin depender de los import attributes.
+writeFileSync(join(raiz, "api/_precios.mjs"),
+  "/* Generado por tools/sync-precios.mjs — no editar a mano. */\n" +
+  "export default " + JSON.stringify(salida, null, 2) + ";\n");
+console.log(`✓ api/_precios.mjs actualizado — ${SILROS_PRODUCTS.length} productos, ` +
             `envío $${SILROS.envioCosto} (gratis desde $${SILROS.envioGratisDesde})`);

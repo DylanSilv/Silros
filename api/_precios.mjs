@@ -1,4 +1,5 @@
-{
+/* Generado por tools/sync-precios.mjs — no editar a mano. */
+export default {
   "config": {
     "moneda": "UYU",
     "envioCosto": 190,
@@ -81,7 +82,7 @@
       "stock": true
     },
     "rem-03": {
-      "nombre": "Musculosa deportiva",
+      "nombre": "Remera lisa negra",
       "precio": 790,
       "stock": true
     },
@@ -101,4 +102,4 @@
       "stock": true
     }
   }
-}
+};

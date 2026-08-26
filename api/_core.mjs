@@ -3,10 +3,10 @@
    Se usa desde los dos adaptadores (Vercel y Netlify).
 
    SEGURIDAD: los precios NUNCA se toman del navegador. El cliente manda
-   ids y cantidades; acá los revalidamos contra _precios.json, que se
+   ids y cantidades; acá los revalidamos contra _precios.mjs, que se
    regenera con `node tools/sync-precios.mjs`.
    ========================================================================== */
-import CATALOGO from "./_precios.json" with { type: "json" };
+import CATALOGO from "./_precios.mjs";
 const PRECIOS = CATALOGO.productos;
 const CONFIG  = CATALOGO.config;
 
